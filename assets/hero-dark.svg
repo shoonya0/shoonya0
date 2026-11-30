@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#11161f"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f0883e" stop-opacity="0.10"/><stop offset="1" stop-color="#f0883e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0.5" y="0.5" width="999" height="639" rx="12" fill="url(#bg)" stroke="#21262d"/>
+<path d="M0.5 12.5 A12 12 0 0 1 12.5 0.5 L987.5 0.5 A12 12 0 0 1 999.5 12.5 L999.5 38 L0.5 38 Z" fill="#161b22"/>
+<circle cx="22" cy="19" r="4.6" fill="#ff5f57"/>
+<circle cx="39" cy="19" r="4.6" fill="#febc2e"/>
+<circle cx="56" cy="19" r="4.6" fill="#28c840"/>
+<text x="976" y="23" font-size="10.5" fill="#7d8590" text-anchor="end" xml:space="preserve">krishan@shoonya : ~/profile</text>
+<line x1="0.5" y1="38" x2="999.5" y2="38" stroke="#21262d"/>
+<ellipse cx="250" cy="310" rx="220" ry="250" fill="url(#glow)"/>
+<g fill="#c3ced9" font-size="13.0">
+<text x="30" y="101.3" xml:space="preserve" style="white-space:pre">                           -+**##*+-                              </text>
+<text x="30" y="116.4" xml:space="preserve" style="white-space:pre">                     +*%%%@@%%%%%%%%%%##*=                        </text>
+<text x="30" y="131.5" xml:space="preserve" style="white-space:pre">                  *%%%@%%%%%%%@%%%%@%%%%#%%#*+                    </text>
+<text x="30" y="146.6" xml:space="preserve" style="white-space:pre">                 #@@%%%%@@@@@@@@@@@@@@@%%%%%%%#*                  </text>
+<text x="30" y="161.7" xml:space="preserve" style="white-space:pre">               .#%%@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%+                </text>
+<text x="30" y="176.8" xml:space="preserve" style="white-space:pre">              -#%%@@@@@@@%%#####%%%###%%@@@@@@@@%%*               </text>
+<text x="30" y="191.9" xml:space="preserve" style="white-space:pre">              %%%@@@@@%%*+--::--++====--*%%@@@@@@%%               </text>
+<text x="30" y="207.0" xml:space="preserve" style="white-space:pre">              #%@@@@@#+=-::::.:::.:::. .:=#%%@@@@@*               </text>
+<text x="30" y="222.1" xml:space="preserve" style="white-space:pre">             #@%@@@%+====----::::------====*%@%@@+                </text>
+<text x="30" y="237.2" xml:space="preserve" style="white-space:pre">              %@@@%==++===-------===+++**++=*%@@%%=               </text>
+<text x="30" y="252.3" xml:space="preserve" style="white-space:pre">              #@@@*++++==------=====--=+++++=#@@@@%               </text>
+<text x="30" y="267.4" xml:space="preserve" style="white-space:pre">              =@@%=+==:::...::::::...   :-=++*@@@@+               </text>
+<text x="30" y="282.5" xml:space="preserve" style="white-space:pre">               @%++=++++=-::::::::::::--:::=++%@@%                </text>
+<text x="30" y="297.6" xml:space="preserve" style="white-space:pre">               @*:+*#%%%%%##*++++++*##%%%%#*=++@@*                </text>
+<text x="30" y="312.7" xml:space="preserve" style="white-space:pre">              =%%%###%#%%%%%%*==+#%@@@@%%%%%#= %@                 </text>
+<text x="30" y="327.8" xml:space="preserve" style="white-space:pre">              @@@**%%%%@%%%%@@%%%@@%%%%%%%%@%%%%@=                </text>
+<text x="30" y="342.9" xml:space="preserve" style="white-space:pre">               %%=*###%%%%#*#@#+#@%#%%#%%#%%#+%@@#                </text>
+<text x="30" y="358.0" xml:space="preserve" style="white-space:pre">               *%*++*****+=-@#  :@%***#####++-%@#+                </text>
+<text x="30" y="373.1" xml:space="preserve" style="white-space:pre">               ==#*=-:::-+*%# .  *@#+====:.-=#%*#                 </text>
+<text x="30" y="388.2" xml:space="preserve" style="white-space:pre">               ++-+****#%%#= .   :=#%#+=-==+##+*=                 </text>
+<text x="30" y="403.3" xml:space="preserve" style="white-space:pre">               -*+==+*#%%#-=*+==+**=#@%%####*+#*                  </text>
+<text x="30" y="418.4" xml:space="preserve" style="white-space:pre">                -****###*+#%%%%%@@@@%%#%######*=                  </text>
+<text x="30" y="433.5" xml:space="preserve" style="white-space:pre">                 *+**#%%#****###%%%%##%%%%%%##-                   </text>
+<text x="30" y="448.6" xml:space="preserve" style="white-space:pre">                 +***#%%@%#**+**##%%@@@@@####*                    </text>
+<text x="30" y="463.7" xml:space="preserve" style="white-space:pre">                  *****++*+=- .:-+**#########-                    </text>
+<text x="30" y="478.8" xml:space="preserve" style="white-space:pre">                   ***++++***#############%#=                     </text>
+<text x="30" y="493.9" xml:space="preserve" style="white-space:pre">                    #**++++*##%%###*****#%#                       </text>
+<text x="30" y="509.0" xml:space="preserve" style="white-space:pre">                   =*##*----::----==++*%%%%%                      </text>
+<text x="30" y="524.1" xml:space="preserve" style="white-space:pre">                  +@**#%%*********###%%%%#%@%+                    </text>
+<text x="30" y="539.2" xml:space="preserve" style="white-space:pre">                =*%@#+**%@@@@@@@@@@@@@%%%#@@@%#                   </text>
+<text x="30" y="554.3" xml:space="preserve" style="white-space:pre">           -+#%%%#@@#*****%@@@@@@@@@%%%%%%@@@@%%#+                </text>
+<text x="30" y="569.4" xml:space="preserve" style="white-space:pre">      +*##%%@@%%%#@@#****###%%%%%%%%%%%%%%@@@%%%%%%#**+           </text>
+<text x="30" y="584.5" xml:space="preserve" style="white-space:pre">  +##%%%#%%%@%%%%%@@#****#####%%%%%%%%%%%@@@@#%%%%%%%####*+       </text>
+</g>
+<line x1="560" y1="58" x2="560" y2="616" stroke="#21262d"/>
+<g font-size="11.6">
+<text x="575" y="78.0" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#3fb950">$ </tspan><tspan x="588.9" fill="#79c0ff">whoami</tspan></text>
+<text x="575" y="96.4" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#c9d1d9">krishan singh</tspan><tspan x="665.5" fill="#6e7681">  ·  </tspan><tspan x="700.3" fill="#c9d1d9">backend developer</tspan></text>
+<text x="575" y="133.2" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#3fb950">$ </tspan><tspan x="588.9" fill="#79c0ff">cat stack.txt</tspan></text>
+<text x="575" y="151.6" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#f0883e">go</tspan><tspan x="588.9" fill="#c9d1d9"> · gin · redis · postgres · mongodb</tspan></text>
+<text x="575" y="170.0" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#f0883e">kotlin</tspan><tspan x="616.8" fill="#c9d1d9"> · java · python · c++ · docker · ci</tspan></text>
+<text x="575" y="206.8" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#3fb950">$ </tspan><tspan x="588.9" fill="#79c0ff">ls projects/</tspan></text>
+<text x="575" y="225.2" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#f0883e">echo/       </tspan><tspan x="658.5" fill="#c9d1d9">real-time chat backend</tspan></text>
+<text x="575" y="243.6" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#f0883e">echo-app/   </tspan><tspan x="658.5" fill="#c9d1d9">kotlin + jetpack compose</tspan></text>
+<text x="575" y="262.0" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#f0883e">go-game/    </tspan><tspan x="658.5" fill="#c9d1d9">2d platformer, go + wasm</tspan></text>
+<text x="575" y="298.8" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#3fb950">$ </tspan><tspan x="588.9" fill="#79c0ff">cat ratings.txt</tspan></text>
+<text x="575" y="317.2" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#6e7681">codeforces  </tspan><tspan x="658.5" fill="#3fb950">expert (max 1609)</tspan></text>
+<text x="575" y="335.6" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#6e7681">codechef    </tspan><tspan x="658.5" fill="#3fb950">4★ · 500+ solved</tspan></text>
+<text x="575" y="354.0" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#6e7681">leetcode    </tspan><tspan x="658.5" fill="#3fb950">400+ solved</tspan></text>
+<text x="575" y="390.8" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#3fb950">$ </tspan><tspan x="588.9" fill="#79c0ff">status --now</tspan></text>
+<text x="575" y="409.2" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#c9d1d9">open to sde-1 backend roles</tspan></text>
+<text x="575" y="427.6" xml:space="preserve" style="white-space:pre"><tspan x="575.0" fill="#6e7681">b.tech cse 2025 · can join immediately</tspan></text>
+<rect x="837.5" y="430.6" width="6.4" height="11.0" fill="#3fb950"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5;0.55;0.95;1" dur="1.2s" repeatCount="indefinite"/></rect>
+</g>
+</svg>
