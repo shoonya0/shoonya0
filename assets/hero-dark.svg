@@ -12,38 +12,38 @@
 <line x1="0.5" y1="38" x2="879.5" y2="38" stroke="#21262d"/>
 <ellipse cx="230" cy="290" rx="205" ry="235" fill="url(#glow)"/>
 <g fill="#c3ced9" font-size="12.6">
-<text x="22" y="97.5" xml:space="preserve" style="white-space:pre">                        ==**####+==                           </text>
-<text x="22" y="112.0" xml:space="preserve" style="white-space:pre">                   =*#%%@@%%%%%%%%%%%#*+                      </text>
-<text x="22" y="126.5" xml:space="preserve" style="white-space:pre">                 #%%%%%%%%%%@@%%%@%%%%#%%#*=                  </text>
-<text x="22" y="141.0" xml:space="preserve" style="white-space:pre">               :%%%%%%%@@@@@@@@@@@@@@%%%%%%##=                </text>
-<text x="22" y="155.5" xml:space="preserve" style="white-space:pre">              :%%%%@@@@@@@@@@@@@@@@@@@@@@@@%%%#               </text>
-<text x="22" y="170.0" xml:space="preserve" style="white-space:pre">             +%%%@@@@@@%#*++*####**##%@@@@@@@%%*              </text>
-<text x="22" y="184.5" xml:space="preserve" style="white-space:pre">             #%%@@@@%%*=-::.::==--=:.-*%%@@@@@@#              </text>
-<text x="22" y="199.0" xml:space="preserve" style="white-space:pre">             %%@@@@#+=---::::::::::..:-+#%@@@@%-              </text>
-<text x="22" y="213.5" xml:space="preserve" style="white-space:pre">            +@%@@%*=====---------====++==#%@%%+               </text>
-<text x="22" y="228.0" xml:space="preserve" style="white-space:pre">             #@@@#=+++===-----===++++**++=#@@%@*              </text>
-<text x="22" y="242.5" xml:space="preserve" style="white-space:pre">             +@@%++++==-:::-------::-=++++*@@@@#              </text>
-<text x="22" y="257.0" xml:space="preserve" style="white-space:pre">              @@*=+=-:.   .::::...:.   :=++%@@@               </text>
-<text x="22" y="271.5" xml:space="preserve" style="white-space:pre">              @%-=+*####*==-==---==+***+==+#@@#               </text>
-<text x="22" y="286.0" xml:space="preserve" style="white-space:pre">              %#+####%%%%%#*+=+*#%%@@%%%#*=:%@=               </text>
-<text x="22" y="300.5" xml:space="preserve" style="white-space:pre">             %@@%#%%%%%%%%@%*##%@@@@%%%%%%#+#@.               </text>
-<text x="22" y="315.0" xml:space="preserve" style="white-space:pre">             *@%+#%%#@%%%#%@@%@@@%%%%@%%@%#@@@#               </text>
-<text x="22" y="329.5" xml:space="preserve" style="white-space:pre">              #%+**#####*=*@= =@%###%%%%#*=*@%*               </text>
-<text x="22" y="344.0" xml:space="preserve" style="white-space:pre">              =*#+-===--=*@+   %@+++***=--=%#%:               </text>
-<text x="22" y="358.5" xml:space="preserve" style="white-space:pre">              ==+#*++=+#%%= .  -%%#+=:.:-+%#**                </text>
-<text x="22" y="373.0" xml:space="preserve" style="white-space:pre">              =*==+*##%%# :-..-=-=%%#***##***:                </text>
-<text x="22" y="387.5" xml:space="preserve" style="white-space:pre">               =*****##++%%%%%%@@%%%%%####***                 </text>
-<text x="22" y="402.0" xml:space="preserve" style="white-space:pre">                *+*#%%#+*###%%%%%%%#%%%#%##+                  </text>
-<text x="22" y="416.5" xml:space="preserve" style="white-space:pre">                +***%%%%##*#*###%%%@@@%####-                  </text>
-<text x="22" y="431.0" xml:space="preserve" style="white-space:pre">                 #**#**#*+-..-=+*#%%######+                   </text>
-<text x="22" y="445.5" xml:space="preserve" style="white-space:pre">                 :#**++++********##*####%*                    </text>
-<text x="22" y="460.0" xml:space="preserve" style="white-space:pre">                  .#*++++*##%%%###*#*#%%+                     </text>
-<text x="22" y="474.5" xml:space="preserve" style="white-space:pre">                  -*##=-=----====++*#%%##                     </text>
-<text x="22" y="489.0" xml:space="preserve" style="white-space:pre">                 *@+*%%*++********#%%%%#@%+                   </text>
-<text x="22" y="503.5" xml:space="preserve" style="white-space:pre">               -+@@***#%@@@@@@@@@@@@%%%%@@%#                  </text>
-<text x="22" y="518.0" xml:space="preserve" style="white-space:pre">           =*%%%#@@*****%@@@@@@@@@%%%%%%@@@%%#                </text>
-<text x="22" y="532.5" xml:space="preserve" style="white-space:pre">      +**#%@@%%%#@@#***#*#%%%%%%%%%%%%%@@@%%%%%##**           </text>
-<text x="22" y="547.0" xml:space="preserve" style="white-space:pre">  *##%%##@%@%%%%%@@#****####%%%%%%%%%%%@@@#%%%%%%%####*       </text>
+<text x="22" y="97.5" xml:space="preserve" style="white-space:pre">                        =+*###%#*+=                           </text>
+<text x="22" y="112.0" xml:space="preserve" style="white-space:pre">                   =#%%@@@%%%%%%%%%%%##+                      </text>
+<text x="22" y="126.5" xml:space="preserve" style="white-space:pre">                .#%%@@%%%%%%@@%%%@%%%%#%%##=                  </text>
+<text x="22" y="141.0" xml:space="preserve" style="white-space:pre">               -%@@@@@%@@@@@@@@@@@@@@@%%%%%%#+                </text>
+<text x="22" y="155.5" xml:space="preserve" style="white-space:pre">              -%%%@@@@@@@@@@@@@@@@@@@@@@@@@%%%#               </text>
+<text x="22" y="170.0" xml:space="preserve" style="white-space:pre">             *%%@@@@@@@%#***##%%####%%@@@@@@@%%#              </text>
+<text x="22" y="184.5" xml:space="preserve" style="white-space:pre">            .#%@@@@@%%*+---:--+====-:=*%%@@@@@@%.             </text>
+<text x="22" y="199.0" xml:space="preserve" style="white-space:pre">             %%@@@@%*==-------::---::--+#%@@@@%-              </text>
+<text x="22" y="213.5" xml:space="preserve" style="white-space:pre">            +@@@@@*=+++======-======+++++#@@%%*               </text>
+<text x="22" y="228.0" xml:space="preserve" style="white-space:pre">             %@@@#=++++========++++*****++#@@@@*              </text>
+<text x="22" y="242.5" xml:space="preserve" style="white-space:pre">             *@@%+*+++==---======----=++*+*@@@@#              </text>
+<text x="22" y="257.0" xml:space="preserve" style="white-space:pre">              @@#++==::...:----:::::...-+*+%@@@.              </text>
+<text x="22" y="271.5" xml:space="preserve" style="white-space:pre">              @%-++#####*+========++****+++#@@%               </text>
+<text x="22" y="286.0" xml:space="preserve" style="white-space:pre">              %#*###%%%@%%#*+++*#%%@@@%%%*+-%@+               </text>
+<text x="22" y="300.5" xml:space="preserve" style="white-space:pre">             %@@%#%%%%%%%%@%###%@@@@%%%%%%%+#@:               </text>
+<text x="22" y="315.0" xml:space="preserve" style="white-space:pre">             *@%+#%%#@%%%%%@@%@@@%%%%@%%@%#@@@#               </text>
+<text x="22" y="329.5" xml:space="preserve" style="white-space:pre">             .#%+**#####*+*@=.+@%##%%%%%#*=*@%#               </text>
+<text x="22" y="344.0" xml:space="preserve" style="white-space:pre">             .+#%+=======*@*...%@*++***+==+%#%-               </text>
+<text x="22" y="358.5" xml:space="preserve" style="white-space:pre">              +=+#**++*#%%+.:..=%%#*=-:-=*%#**.               </text>
+<text x="22" y="373.0" xml:space="preserve" style="white-space:pre">              =*+=+*#%%%#.-=::=+==%%######**#-                </text>
+<text x="22" y="387.5" xml:space="preserve" style="white-space:pre">               +****###**%%%%%%@@%%%%%#####**                 </text>
+<text x="22" y="402.0" xml:space="preserve" style="white-space:pre">               .***#%%#**###%%%%%%%#%%%%%##+                  </text>
+<text x="22" y="416.5" xml:space="preserve" style="white-space:pre">                ****%%%%%######%%%@@@@%####-                  </text>
+<text x="22" y="431.0" xml:space="preserve" style="white-space:pre">                .#**#**#*+=::==*##%%%%####*                   </text>
+<text x="22" y="445.5" xml:space="preserve" style="white-space:pre">                 -#***++*******#########%#                    </text>
+<text x="22" y="460.0" xml:space="preserve" style="white-space:pre">                  :#******##%%%%######%%*                     </text>
+<text x="22" y="474.5" xml:space="preserve" style="white-space:pre">                  =*##+====-=====+**#%%#%                     </text>
+<text x="22" y="489.0" xml:space="preserve" style="white-space:pre">                 *@+#%%#*********##%%%%#@%+                   </text>
+<text x="22" y="503.5" xml:space="preserve" style="white-space:pre">               =*@@***#%@@@@@@@@@@@@%%%%@@%#                  </text>
+<text x="22" y="518.0" xml:space="preserve" style="white-space:pre">           =#%%%%@@#****%@@@@@@@@@%%%%%@@@@%%#                </text>
+<text x="22" y="532.5" xml:space="preserve" style="white-space:pre">      *###%@@%%%%@@#***###%%%%%%%%%%%%%@@@%%%%%%##*           </text>
+<text x="22" y="547.0" xml:space="preserve" style="white-space:pre">  *#%%%%%@%@%%%%%@@#**#####%%%%%%%%%%%%@@@%%%%%%%%####*       </text>
 </g>
 <line x1="500" y1="56" x2="500" y2="578" stroke="#21262d"/>
 <g font-size="11.3">
