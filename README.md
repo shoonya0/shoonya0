@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-    <img src="assets/profile-light.svg" alt="Terminal card with an ASCII portrait of Krishan Singh and his stack, projects and ratings" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/portrait-dark.svg">
+    <img src="assets/portrait-light.svg" alt="Terminal card with an ASCII portrait of Krishan Singh and his stack, projects and ratings" width="880">
   </picture>
 </p>
 
