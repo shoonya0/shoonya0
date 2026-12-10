@@ -47,7 +47,7 @@ The rating is the reason I am comfortable with the design side. A shortest path 
 ## GitHub Stats
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.shion.dev/api?username=shoonya0&theme=blue_navy&hide_border=false&include_all_commits=false&count_private=false" alt="GitHub stats">
+  <img height="165" src="https://github-readme-stats.shion.dev/api?username=shoonya0&theme=blue_navy&show_icons=true&hide=contribs&rank_icon=github" alt="GitHub stats">
   <img height="165" src="https://streak-stats.demolab.com/?user=shoonya0&theme=blue_navy&hide_border=false" alt="Contribution streak">
 </p>
 <p align="center">
