@@ -42,7 +42,7 @@ Open to SDE-1 backend roles. I can join immediately.
 
 [Codeforces](https://codeforces.com/profile/_Shoonya_) **Expert (max 1609)** · [CodeChef](https://www.codechef.com/users/shoonya0) **4★**, 500+ solved · [LeetCode](https://leetcode.com/u/krish200599) **400+** solved
 
-The rating is the reason I am comfortable with the design side. A shortest path question in a contest and a retry path in a payments service are the same problem.
+A shortest path question in a contest and a retry path in a payments service are the same problem.
 
 ## GitHub Stats
 
