@@ -44,10 +44,13 @@ Open to SDE-1 backend roles. I can join immediately.
 
 A shortest path question in a contest and a retry path in a payments service are the same problem.
 
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=shoonya0&theme=blue_navy&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=shoonya0&theme=blue_navy&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=shoonya0&theme=blue_navy&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+## 📊 GitHub Stats
+
+<p align="center">
+  <img src="https://github-readme-stats.shion.dev/api?username=shoonya0&theme=blue_navy&hide_border=false&include_all_commits=false&count_private=false" alt="GitHub stats"><br/>
+  <img src="https://streak-stats.demolab.com/?user=shoonya0&theme=blue_navy&hide_border=false" alt="Contribution streak"><br/>
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=shoonya0&theme=blue_navy&hide_border=false&include_all_commits=false&count_private=false&layout=compact" alt="Top languages">
+</p>
 
 
 ## Reach me
