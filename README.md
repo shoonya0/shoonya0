@@ -9,7 +9,7 @@ Backend developer, mostly Go. I have build chat and payment backends where my fo
 
 Open to SDE-1 backend roles. I can join immediately.
 
-## Selected work
+## 🚀 Selected work
 
 | Project | What it is | Stack |
 | :-- | :-- | :-- |
@@ -18,7 +18,7 @@ Open to SDE-1 backend roles. I can join immediately.
 | **[Go-Game](https://github.com/shoonya0/Go-Game)** | 8 level platformer in Go from one codebase to native and WebAssembly. 220+ tests and CI, live on Render. | `Go` `Ebitengine` `Docker` |
 | **[wisper](https://github.com/shoonya0/wisper)** | Offline speech to text on my own GPU with whisper.cpp and Vulkan. | `Python` `whisper.cpp` |
 
-## Tech Stack
+## 💻 Tech Stack
 
 <p>
   <img src="https://img.shields.io/badge/Go-00ADD8?style=plastic&logo=go&logoColor=white" alt="Go">
@@ -38,7 +38,7 @@ Open to SDE-1 backend roles. I can join immediately.
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=plastic&logo=githubactions&logoColor=white" alt="GitHub Actions">
 </p>
 
-## Competitive programming
+## 🏆 Competitive programming
 
 [Codeforces](https://codeforces.com/profile/_Shoonya_) **Expert (max 1609)** · [CodeChef](https://www.codechef.com/users/shoonya0) **4★**, 500+ solved · [LeetCode](https://leetcode.com/u/krish200599) **400+** solved
 
@@ -53,7 +53,7 @@ A shortest path question in a contest and a retry path in a payments service are
 </p>
 
 
-## Reach me
+## 📫 Reach me
 
 <p>
   <a href="mailto:krish200599@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=plastic&logo=gmail&logoColor=white" alt="Email"></a>
