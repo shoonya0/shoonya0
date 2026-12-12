@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-dark.svg">
-    <img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-light.svg" alt="Profile card: terminal card with an ASCII portrait and my stack, then a rotating galaxy of my public repos, a 3D city of my contributions and a snake eating my contribution graph" width="880">
+    <img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-light.svg" alt="Profile card: terminal card with an ASCII portrait and my stack, then a rotating galaxy of my pinned repos around my name, a 3D city of my contributions and lasers etching my contribution graph like a chip" width="880">
   </picture>
 </p>
 
@@ -20,50 +20,17 @@
 
 I am a backend developer and I write mostly Go. I have built chat and payment backends where my main focus was on the parts that fail quietly: a payment that goes through twice when the user hits retry and a socket that drops in the middle of a message. So most of my time goes on idempotency keys / state machines / Redis locks and tests that hold under `-race`.
 
-## 🛰️ How a message moves through ECHO
+## ✨ Brightest stars
 
 <p align="center">
-  <img src="art/message-path.svg" width="880" alt="Animated diagram: a message from the ECHO Android app goes into WebSocket hub instance 1, through Redis pub/sub to instance 2 and out to another user, and is saved to MongoDB with a per-chat sequence number">
+  <a href="https://github.com/shoonya0/ECHO"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-light.svg" width="49%" alt="ECHO: Real-time chat backend in Go"></picture></a>
+  <a href="https://github.com/shoonya0/ECHO-app"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-app-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-app-light.svg" width="49%" alt="ECHO-app: Android client for ECHO in Kotlin and Jetpack Compose"></picture></a>
 </p>
-
-**[ECHO](https://github.com/shoonya0/ECHO)** is my real-time chat backend in Go. Each server runs its own WebSocket hub and Redis pub/sub joins them, so a user on one instance can talk to a user on another. Every message is saved in a MongoDB transaction with a gap-free per-chat `seq` so the order never breaks. JWT on every route with a `jti` blacklist in Redis, and admin / member roles inside each chat.
-
-## 🔁 Tap pay twice, get charged once
 
 <p align="center">
-  <img src="art/idempotency.svg" width="880" alt="Animated sequence diagram: the first Pay request takes a Redis lock, charges the gateway and caches the 2xx response; the retry with the same idempotency key gets the cached response and the gateway is not called again">
+  <a href="https://github.com/shoonya0/Go-Game"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-go-game-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-go-game-light.svg" width="49%" alt="Go-Game: 2D platformer in Go for native and WebAssembly"></picture></a>
+  <a href="https://github.com/shoonya0/wisper"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-wisper-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-wisper-light.svg" width="49%" alt="wisper: Offline speech to text with whisper.cpp and Vulkan"></picture></a>
 </p>
-
-I was the only backend engineer on a UPI payments app before launch (private repo). I wrote the LLD and the 5-table core PostgreSQL schema and built a Go modular monolith with Asynq workers. The diagram is the retry path: an idempotency key with a Redis lock, a state machine for transaction status and webhook reconciliation that is safe to run twice. Covered by 40 test files.
-
-## 📈 14k sockets on one desktop
-
-<p align="center">
-  <img src="art/load-test.svg" width="880" alt="Terminal output of the ECHO load test: 14,000 concurrent WebSockets held with 0 failed and 0 lost messages, p50 about 12 ms, p95 16 to 50 ms, and go test -race passing with 315 tests">
-</p>
-
-## ⚙️ How I build backends
-
-| Problem | What I do about it |
-| :-- | :-- |
-| A client retries a payment | `X-Idempotency-Key` middleware with a Redis `SETNX` lock and only 2xx responses cached |
-| Status changes come in out of order | A pure state machine for transaction status and idempotent webhook reconciliation |
-| A gateway goes down | HMAC-signed calls behind a circuit breaker (opens after 5 failures, half-open lets 1 through) |
-| Someone hammers the API | Sliding-window rate limit on Redis ZSET + Lua |
-| A stolen token | Device-bound JWT access and refresh tokens with rotation, `jti` blacklist in Redis |
-| Messages must arrive in order | Gap-free per-chat `seq` with MongoDB transactions |
-| More than one server | One WebSocket hub per instance with Redis pub/sub fan-out so every instance sees the same rooms |
-
-## 🚀 Projects
-
-| Project | What it is | Stack |
-| :-- | :-- | :-- |
-| **[ECHO](https://github.com/shoonya0/ECHO)** | Real-time chat backend. WebSocket hubs joined by Redis pub/sub. 315 tests | `Go` `Gin` `Redis` `MongoDB` |
-| **[ECHO-app](https://github.com/shoonya0/ECHO-app)** 📱 | The Android client for ECHO. Twelve screens with one socket per client, cursor paging for history and tokens in an encrypted store. 100+ unit tests | `Kotlin` `Compose` `Hilt` `Retrofit` |
-| **[Go-Game](https://github.com/shoonya0/Go-Game)** | 8-level platformer in Go from one codebase to native and WebAssembly. v1.0 with 220+ tests and CI. [Play it](https://go-game-dfjz.onrender.com) | `Go` `Ebitengine` `WASM` `Docker` |
-| **[wisper](https://github.com/shoonya0/wisper)** | Offline speech to text on my own AMD GPU with whisper.cpp and Vulkan. No cloud | `Python` `whisper.cpp` `Vulkan` |
-
-I build the Android side too, mainly so I can test my own backends from a real client. Both phones in the ECHO diagram above run ECHO-app.
 
 ## 💻 Tech stack
 
