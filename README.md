@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-dark.svg">
-    <img src="assets/card-light.svg" alt="Terminal card with an ASCII portrait of Krishan Singh and his stack, projects and ratings" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-dark.svg">
+    <img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-light.svg" alt="Profile card: terminal card with an ASCII portrait and my stack, then a rotating galaxy of my public repos, a 3D city of my contributions and a snake eating my contribution graph" width="880">
   </picture>
 </p>
 
@@ -97,20 +97,6 @@ I build the Android side too, mainly so I can test my own backends from a real c
 [Codeforces](https://codeforces.com/profile/_Shoonya_) **Expert (max 1609)** · [CodeChef](https://www.codechef.com/users/krish200599) **4★** with 500+ solved · [LeetCode](https://leetcode.com/u/krish200599) **400+** solved
 
 A shortest path question in a contest and a retry path in a payments service are the same kind of problem.
-
-## 📊 GitHub activity
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.shion.dev/api?username=shoonya0&theme=github_dark&hide_border=true&show_icons=true&include_all_commits=false&count_private=false" alt="GitHub stats">
-  <img height="165" src="https://github-readme-stats.shion.dev/api/top-langs/?username=shoonya0&theme=github_dark&hide_border=true&layout=compact" alt="Top languages">
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/snake.svg" alt="Snake eating my contribution graph" width="880">
-  </picture>
-</p>
 
 ## 📫 Reach me
 
