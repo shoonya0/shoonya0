@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-dark.svg">
-    <img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-light.svg" alt="Profile card: terminal card with an ASCII portrait and my stack, then a rotating galaxy of my pinned repos around my name, a 3D city of my contributions and lasers etching my contribution graph like a chip" width="880">
+    <img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/profile-light.svg" alt="Profile card: terminal card with an ASCII portrait and my stack, then a rotating galaxy of my pinned repos around my name and a 3D city of my contributions" width="880">
   </picture>
 </p>
 
