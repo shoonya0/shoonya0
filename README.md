@@ -49,7 +49,7 @@ A shortest path question in a contest and a retry path in a payments service are
 <p align="center">
   <img src="https://github-readme-stats.shion.dev/api?username=shoonya0&theme=blue_navy&hide_border=false&include_all_commits=false&count_private=false" alt="GitHub stats"><br/>
   <!-- <img src="https://streak-stats.demolab.com/?user=shoonya0&theme=blue_navy&hide_border=false" alt="Contribution streak"><br/> -->
-  <img src="https://streak-stats.demolab.com/?user=shoonya0&theme=blue_navy&hide_border=false&hide_current_streak=true" alt="Contribution streak"><br/>
+  <!-- <img src="https://streak-stats.demolab.com/?user=shoonya0&theme=blue_navy&hide_border=false&hide_current_streak=true" alt="Contribution streak"><br/> -->
   <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=shoonya0&theme=blue_navy&hide_border=false&include_all_commits=false&count_private=false&layout=compact" alt="Top languages">
 </p>
 
