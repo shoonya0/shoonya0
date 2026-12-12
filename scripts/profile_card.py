@@ -1,8 +1,7 @@
 """Draw the profile images from live GitHub data.
 
   dist/profile-<theme>.svg      the terminal card from assets/ on top, then a rotating
-                                galaxy of the pinned repos and a 3D contribution city,
-                                then lasers etching the contribution graph like a chip
+                                galaxy of the pinned repos and a 3D contribution city
   dist/repo-<name>-<theme>.svg  one glass card per pinned repo, linked from the README
 
 Usage: GITHUB_TOKEN=... python scripts/profile_card.py <login> [out_dir]
@@ -32,12 +31,12 @@ THEMES = {
     "dark": dict(bg0="#0d1117", bg1="#121822", frame="#21262d", text="#e6edf3", muted="#7d8590",
                  dim="#484f58", glass="#161b22", glass_op=0.62, glass_stroke="#ffffff", glass_stroke_op=0.10,
                  sheen_op=0.06, accent="#3fb950", core="#fff4d6", star_op=0.55, orb_op=0.22, pill="#21262d",
-                 flash="#ffffff", scan="#30363d",
+                 ground="#243029", grid="#0b0f14",
                  levels=["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]),
     "light": dict(bg0="#f6f8fa", bg1="#ffffff", frame="#d0d7de", text="#1f2328", muted="#57606a",
                   dim="#8c959f", glass="#ffffff", glass_op=0.62, glass_stroke="#1f2328", glass_stroke_op=0.10,
                   sheen_op=0.5, accent="#1a7f37", core="#ffd36b", star_op=0.35, orb_op=0.16, pill="#eef1f4",
-                  flash="#7ee2a8", scan="#d0d7de",
+                  ground="#e6ebef", grid="#c4ccd4",
                   levels=["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]),
 }
 LEVEL = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
@@ -167,88 +166,64 @@ def galaxy(pinned, t, y0):
 
 # ------------------------------------------------------------------ city
 def city(days, total, t, y0):
-    H = 362
+    """Isometric city: weeks run down to the right, days up to the right (the 3.1 angle).
+    Every day is a tile, so empty days still show as a grid. Buildings rise in slowly,
+    then their heights move in a wave that travels across the weeks."""
+    H = 350
     active = sum(1 for d in days if d["count"] > 0)
     busiest = max((d["count"] for d in days), default=0)
-    out = [glass(12, y0, W - 24, H, t, "CONTRIBUTION CITY", "every building is a day · taller means more commits")]
+    out = [glass(12, y0, W - 24, H, t, "CONTRIBUTION CITY", "every tile is a day · taller means more commits")]
     total_s = f"{total/1000:.1f}K" if total >= 1000 else str(total)
     out.append(f'<text x="32" y="{y0+92}" font-size="40" font-weight="800" fill="{t["text"]}" font-family="{SANS}">{total_s}</text>')
     out.append(f'<text x="32" y="{y0+114}" font-size="11.5" fill="{t["muted"]}">contributions in the last year</text>')
     out.append(f'<text x="32" y="{y0+150}" font-size="11.5" fill="{t["text"]}"><tspan fill="{t["accent"]}" font-weight="700">{active}</tspan> active days</text>')
     out.append(f'<text x="32" y="{y0+170}" font-size="11.5" fill="{t["text"]}">busiest day <tspan fill="{t["accent"]}" font-weight="700">{busiest}</tspan></text>')
 
-    a, b, hmax = 8.4, 3.9, 54
-    ox, oy = 330 + 7 * a, y0 + 44 + hmax
+    a, b, hmax, slab = 8.4, 4.2, 50, 2.2
+    ox, oy = 320, y0 + 98
     lv = t["levels"]
+    WAVE, AMP = 4.0, 0.38  # seconds per wave, height swing
+
+    def faces(X, Y, h):
+        """Left, bottom and right corners of the footprint; the building's three visible faces."""
+        L, B, R, T = (X, Y), (X + a, Y + b), (X + 2 * a, Y), (X + a, Y - b)
+        up = lambda p: f"{p[0]:.1f},{p[1]-h:.1f}"
+        dn = lambda p: f"{p[0]:.1f},{p[1]:.1f}"
+        return (f"{dn(L)} {dn(B)} {up(B)} {up(L)}",            # front-left face
+                f"{dn(B)} {dn(R)} {up(R)} {up(B)}",            # front-right face
+                f"{up(L)} {up(T)} {up(R)} {up(B)}")            # top
+
     weeks = {}
     for d in days:
         weeks.setdefault(d["w"], []).append(d)
     for w in sorted(weeks):
         cells = []
-        for d in sorted(weeks[w], key=lambda d: d["d"]):
-            X, Y = ox + (w - d["d"]) * a, oy + (w + d["d"]) * b
-            h = 1.5 if d["count"] == 0 else 3 + (hmax - 3) * math.sqrt(d["count"] / max(busiest, 1))
-            top = lv[d["level"]] if d["count"] else lv[0]
-            cells.append(f'<polygon points="{X-a:.1f},{Y+b:.1f} {X:.1f},{Y+2*b:.1f} {X:.1f},{Y+2*b-h:.1f} {X-a:.1f},{Y+b-h:.1f}" fill="{shade(top,0.72)}"/>'
-                         f'<polygon points="{X:.1f},{Y+2*b:.1f} {X+a:.1f},{Y+b:.1f} {X+a:.1f},{Y+b-h:.1f} {X:.1f},{Y+2*b-h:.1f}" fill="{shade(top,0.52)}"/>'
-                         f'<polygon points="{X:.1f},{Y-h:.1f} {X+a:.1f},{Y+b-h:.1f} {X:.1f},{Y+2*b-h:.1f} {X-a:.1f},{Y+b-h:.1f}" fill="{top}"/>')
-        delay = 0.3 + w * 0.045
-        k = delay / (delay + 0.6)  # starts at 0s so a renderer without SMIL still shows the city
-        out.append(f'<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;{k:.3f};1" dur="{delay+0.6:.2f}s" fill="freeze"/>'
-                   f'<animateTransform attributeName="transform" type="translate" values="0 18;0 18;0 0" keyTimes="0;{k:.3f};1" dur="{delay+0.6:.2f}s" fill="freeze"/>'
+        for d in sorted(weeks[w], key=lambda d: -d["d"]):  # back to front inside a week
+            X, Y = ox + (w + d["d"]) * a, oy + (w - d["d"]) * b
+            if d["count"] == 0:
+                fl, fr, tp = faces(X, Y, slab)
+                g = t["ground"]
+                cells.append(f'<polygon points="{fl}" fill="{shade(g,0.75)}"/><polygon points="{fr}" fill="{shade(g,0.6)}"/>'
+                             f'<polygon points="{tp}" fill="{g}" stroke="{t["grid"]}" stroke-width="0.7"/>')
+                continue
+            top = lv[d["level"]]
+            h = slab + 3 + (hmax - 3) * math.sqrt(d["count"] / max(busiest, 1))
+            hs = [h, h * (1 + AMP), h, h * (1 - AMP * 0.6), h]
+            polys = []
+            for idx, col in ((0, shade(top, 0.72)), (1, shade(top, 0.52)), (2, top)):
+                vals = ";".join(faces(X, Y, hh)[idx] for hh in hs)
+                stroke = f' stroke="{shade(top,0.45)}" stroke-width="0.5"' if idx == 2 else ""
+                polys.append(f'<polygon points="{faces(X, Y, h)[idx]}" fill="{col}"{stroke}>'
+                             f'<animate attributeName="points" values="{vals}" dur="{WAVE}s" begin="{-((w*0.11)%WAVE):.2f}s" '
+                             f'calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" '
+                             f'repeatCount="indefinite"/></polygon>')
+            cells.append("".join(polys))
+        delay = 0.6 + w * 0.11  # slower rise: the whole city is up after about 7 s
+        k = delay / (delay + 1.2)  # starts at 0s so a renderer without SMIL still shows the city
+        out.append(f'<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;{k:.3f};1" dur="{delay+1.2:.2f}s" fill="freeze"/>'
+                   f'<animateTransform attributeName="transform" type="translate" values="0 24;0 24;0 0" keyTimes="0;{k:.3f};1" '
+                   f'dur="{delay+1.2:.2f}s" calcMode="spline" keySplines="0 0 1 1;0.2 0.7 0.3 1" fill="freeze"/>'
                    + "".join(cells) + "</g>")
-    return "\n".join(out), H
-
-
-# ------------------------------------------------------------------ laser fab
-def lasers(days, total, t, y0):
-    """Four lasers sweep left to right in parallel and etch the contribution graph, every 2 s."""
-    H = 214
-    T, SWEEP = 2.0, 0.78
-    step, size = 14, 11
-    nweeks = max(d["w"] for d in days) + 1
-    gx, gy = (W - nweeks * step + (step - size)) / 2 + 10, y0 + 62
-    out = [glass(12, y0, W - 24, H, t, "CONTRIBUTION FAB", f"{total:,} contributions · 4 lasers · re-etched every 2 s")]
-    lv = t["levels"]
-
-    # the die: a chip outline with pins on the top and bottom edges
-    dx0, dy0 = gx - 14, gy - 12
-    dw, dh = nweeks * step + 14, 7 * step + 20
-    out.append(f'<rect x="{dx0}" y="{dy0}" width="{dw}" height="{dh}" rx="6" fill="none" stroke="{t["accent"]}" stroke-opacity="0.45"/>')
-    out.append(f'<path d="M{dx0} {dy0+10} L{dx0+10} {dy0}" stroke="{t["accent"]}" stroke-opacity="0.7"/>')
-    for px in range(int(dx0 + 14), int(dx0 + dw - 6), 22):
-        out.append(f'<rect x="{px}" y="{dy0-7}" width="8" height="5" rx="1" fill="{t["dim"]}"/>'
-                   f'<rect x="{px}" y="{dy0+dh+2}" width="8" height="5" rx="1" fill="{t["dim"]}"/>')
-    out.append(f'<text x="{dx0}" y="{dy0+dh+24}" font-size="9" letter-spacing="1.5" fill="{t["muted"]}">'
-               f'{LOGIN.upper()}-C1 · {dt.date.today():%Y} · DIE 53×7</text>')
-
-    bands = [(0, 1), (2, 3), (4, 5), (6,)]
-    phase = [0.0, 0.035, 0.015, 0.05]
-    band_of = {r: i for i, rows in enumerate(bands) for r in rows}
-    for d in days:
-        x, y = gx + d["w"] * step, gy + d["d"] * step
-        ti = phase[band_of[d["d"]]] + d["w"] / (nweeks - 1) * SWEEP
-        final = lv[d["level"]] if d["count"] else lv[0]
-        hot = t["flash"] if d["count"] else t["scan"]
-        # base fill is the final colour, so a renderer without SMIL still shows the graph
-        out.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="2.5" fill="{final}">'
-                   f'<animate attributeName="fill" values="{lv[0]};{hot};{final};{lv[0]}" keyTimes="0;{ti:.3f};{ti+0.025:.3f};0.97" '
-                   f'calcMode="discrete" dur="{T}s" repeatCount="indefinite"/></rect>')
-
-    span = (nweeks - 1) * step
-    for i, rows in enumerate(bands):
-        yc = gy + (rows[0] + rows[-1]) / 2 * step + size / 2
-        p = phase[i]
-        # emitter on the left edge of the die
-        out.append(f'<rect x="{dx0-10}" y="{yc-4}" width="8" height="8" rx="2" fill="{t["accent"]}" opacity="0.8"/>')
-        head = (f'<rect x="-46" y="-1" width="46" height="2" fill="url(#beam)"/>'
-                f'<rect x="-1" y="{-len(rows)*step/2:.1f}" width="2" height="{len(rows)*step:.1f}" fill="{t["accent"]}" opacity="0.35"/>'
-                f'<circle r="7" fill="{t["accent"]}" opacity="0.45" filter="url(#blur)"/><circle r="2.6" fill="#ffffff"/>')
-        out.append(f'<g transform="translate({gx+size/2:.1f},{yc:.1f})"><g>{head}'
-                   f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;{span} 0;{span} 0" '
-                   f'keyTimes="0;{p:.3f};{p+SWEEP:.3f};1" dur="{T}s" repeatCount="indefinite"/>'
-                   f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{p+SWEEP:.3f};{p+SWEEP+0.03:.3f};1" dur="{T}s" repeatCount="indefinite"/>'
-                   f'</g></g>')
     return "\n".join(out), H
 
 
@@ -262,8 +237,7 @@ def build_profile(user, pinned, theme):
 
     y = 612
     g_svg, gh = galaxy(pinned, t, y); y += gh + 14
-    c_svg, ch = city(days, total, t, y); y += ch + 14
-    l_svg, lh = lasers(days, total, t, y); y += lh + 12
+    c_svg, ch = city(days, total, t, y); y += ch + 12
     H = y
 
     rnd = random.Random(3)
@@ -292,7 +266,6 @@ def build_profile(user, pinned, theme):
 {card_body(theme)}
 {g_svg}
 {c_svg}
-{l_svg}
 <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="none" stroke="{t['frame']}"/>
 </svg>
 '''
