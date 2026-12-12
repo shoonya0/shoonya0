@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#121822"/></linearGradient>
+<radialGradient id="glowA" cx="0.15" cy="0.2" r="0.5"><stop offset="0" stop-color="#3fb950" stop-opacity="0.10"/><stop offset="1" stop-color="#3fb950" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB" cx="0.9" cy="0.95" r="0.55"><stop offset="0" stop-color="#00ADD8" stop-opacity="0.09"/><stop offset="1" stop-color="#00ADD8" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e6edf3"/></marker>
+<marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3fb950"/></marker>
+<marker id="ahM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7d8590"/></marker>
+<marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d29922"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="879" height="419" rx="12" fill="url(#bg)" stroke="#21262d"/>
+<rect x="0.5" y="0.5" width="879" height="419" rx="12" fill="url(#glowA)"/>
+<rect x="0.5" y="0.5" width="879" height="419" rx="12" fill="url(#glowB)"/>
+<path d="M0.5 12.5 A12 12 0 0 1 12.5 0.5 L867.5 0.5 A12 12 0 0 1 879.5 12.5 L879.5 38 L0.5 38 Z" fill="#161b22"/>
+<circle cx="22" cy="19" r="4.6" fill="#ff5f57"/><circle cx="39" cy="19" r="4.6" fill="#febc2e"/><circle cx="56" cy="19" r="4.6" fill="#28c840"/>
+<text x="856" y="23" font-size="10.5" fill="#7d8590" text-anchor="end">shoonya0/ECHO · message path</text>
+<line x1="0.5" y1="38" x2="879.5" y2="38" stroke="#21262d"/>
+<text x="24" y="64" font-size="12" fill="#3fb950">~/ECHO $ <tspan fill="#e6edf3">trace message</tspan></text>
+<text x="856" y="64" font-size="10.5" fill="#7d8590" text-anchor="end">go · gin · websocket · redis · mongodb</text>
+<line x1="160" y1="200" x2="720" y2="200" stroke="#30363d" stroke-width="1.5"/>
+<path d="M266,235 C266,300 300,318 370,318" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<path d="M614,235 C614,300 580,318 510,318" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="178" y="192" font-size="8.5" fill="#7d8590" text-anchor="middle">WS</text>
+<text x="353" y="192" font-size="8.5" fill="#7d8590" text-anchor="middle">PUB</text>
+<text x="527" y="192" font-size="8.5" fill="#7d8590" text-anchor="middle">SUB</text>
+<text x="702" y="192" font-size="8.5" fill="#7d8590" text-anchor="middle">WS</text>
+<text x="300" y="296" font-size="8.5" fill="#7d8590">save</text>
+<rect x="36" y="80" width="124" height="244" rx="20" fill="#0b0f14" stroke="#a371f7" stroke-width="1.5"/>
+<rect x="44" y="92" width="108" height="220" rx="12" fill="#161b22"/>
+<circle cx="98" cy="101" r="3" fill="#0b0f14"/>
+<text x="54" y="124" font-size="11" font-weight="700" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">ECHO</text>
+<circle cx="136" cy="120" r="3.2" fill="#3fb950"><animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/></circle>
+<line x1="44" y1="132" x2="152" y2="132" stroke="#30363d"/>
+<rect x="52" y="286" width="92" height="16" rx="8" fill="#21262d"/>
+<rect x="86" y="315" width="24" height="3" rx="1.5" fill="#484f58"/>
+<text x="98" y="346" font-size="10" fill="#a371f7" text-anchor="middle">ECHO-app</text>
+<text x="98" y="360" font-size="9" fill="#7d8590" text-anchor="middle">Kotlin · Compose</text>
+<g><rect x="52" y="142" width="70" height="20" rx="8" fill="#21262d"/><text x="58" y="156" font-size="9" fill="#e6edf3" text-anchor="start">standup?</text></g>
+<g><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.03;0.92;1" dur="6s" repeatCount="indefinite"/><rect x="78" y="170" width="66" height="20" rx="8" fill="#238636"/><text x="138" y="184" font-size="9" fill="#e6edf3" text-anchor="end">on my way</text></g>
+<rect x="720" y="80" width="124" height="244" rx="20" fill="#0b0f14" stroke="#a371f7" stroke-width="1.5"/>
+<rect x="728" y="92" width="108" height="220" rx="12" fill="#161b22"/>
+<circle cx="782" cy="101" r="3" fill="#0b0f14"/>
+<text x="738" y="124" font-size="11" font-weight="700" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">ECHO</text>
+<circle cx="820" cy="120" r="3.2" fill="#3fb950"><animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/></circle>
+<line x1="728" y1="132" x2="836" y2="132" stroke="#30363d"/>
+<rect x="736" y="286" width="92" height="16" rx="8" fill="#21262d"/>
+<rect x="770" y="315" width="24" height="3" rx="1.5" fill="#484f58"/>
+<text x="782" y="346" font-size="10" fill="#a371f7" text-anchor="middle">another user</text>
+<text x="782" y="360" font-size="9" fill="#7d8590" text-anchor="middle">on instance 2</text>
+<g><rect x="736" y="142" width="70" height="20" rx="8" fill="#21262d"/><text x="742" y="156" font-size="9" fill="#e6edf3" text-anchor="start">standup?</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.600;0.630;0.92;1" dur="6s" repeatCount="indefinite"/><rect x="736" y="170" width="66" height="20" rx="8" fill="#21262d"/><text x="742" y="184" font-size="9" fill="#e6edf3" text-anchor="start">on my way</text></g>
+<rect x="196" y="165" width="140" height="70" rx="10" fill="none" stroke="#00ADD8" stroke-width="3" opacity="0" filter="url(#soft)"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.084;0.114;0.194;1" dur="6s" repeatCount="indefinite"/></rect><rect x="196" y="165" width="140" height="70" rx="10" fill="#161b22" stroke="#00ADD8" stroke-opacity="0.85"/>
+<rect x="196" y="173" width="3" height="54" rx="1.5" fill="#00ADD8"/>
+<text x="266.0" y="188.0" font-size="9.5" fill="#7d8590" text-anchor="middle">instance 1</text>
+<text x="266.0" y="205.0" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Gin · WS hub</text>
+<text x="266.0" y="220.0" font-size="9" fill="#7d8590" text-anchor="middle">JWT on connect</text>
+<rect x="370" y="165" width="140" height="70" rx="10" fill="none" stroke="#ff7b72" stroke-width="3" opacity="0" filter="url(#soft)"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.270;0.300;0.380;1" dur="6s" repeatCount="indefinite"/></rect><rect x="370" y="165" width="140" height="70" rx="10" fill="#161b22" stroke="#ff7b72" stroke-opacity="0.85"/>
+<rect x="370" y="173" width="3" height="54" rx="1.5" fill="#ff7b72"/>
+<text x="440.0" y="188.0" font-size="9.5" fill="#7d8590" text-anchor="middle">fan-out</text>
+<text x="440.0" y="205.0" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Redis pub/sub</text>
+<text x="440.0" y="220.0" font-size="9" fill="#7d8590" text-anchor="middle">jti blacklist</text>
+<rect x="544" y="165" width="140" height="70" rx="10" fill="none" stroke="#00ADD8" stroke-width="3" opacity="0" filter="url(#soft)"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.456;0.486;0.566;1" dur="6s" repeatCount="indefinite"/></rect><rect x="544" y="165" width="140" height="70" rx="10" fill="#161b22" stroke="#00ADD8" stroke-opacity="0.85"/>
+<rect x="544" y="173" width="3" height="54" rx="1.5" fill="#00ADD8"/>
+<text x="614.0" y="188.0" font-size="9.5" fill="#7d8590" text-anchor="middle">instance 2</text>
+<text x="614.0" y="205.0" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Gin · WS hub</text>
+<text x="614.0" y="220.0" font-size="9" fill="#7d8590" text-anchor="middle">5 sockets / account</text>
+<rect x="370" y="290" width="140" height="56" rx="10" fill="none" stroke="#47A248" stroke-width="3" opacity="0" filter="url(#soft)"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.270;0.300;0.380;1" dur="6s" repeatCount="indefinite"/></rect><rect x="370" y="290" width="140" height="56" rx="10" fill="#161b22" stroke="#47A248" stroke-opacity="0.85"/>
+<rect x="370" y="298" width="3" height="40" rx="1.5" fill="#47A248"/>
+<text x="440.0" y="306.0" font-size="9.5" fill="#7d8590" text-anchor="middle"></text>
+<text x="440.0" y="323.0" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">MongoDB</text>
+<text x="440.0" y="338.0" font-size="9" fill="#7d8590" text-anchor="middle">txn + per-chat seq</text>
+<g><circle r="9" fill="#3fb950" opacity="0.35" filter="url(#soft)"/><circle r="4.5" fill="#3fb950"/>
+<animateMotion path="M160,200 H720" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear" dur="6s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.590;0.600;1" dur="6s" repeatCount="indefinite"/></g>
+<g><circle r="8" fill="#47A248" opacity="0.35" filter="url(#soft)"/><circle r="3.8" fill="#47A248"/>
+<animateMotion path="M266,235 C266,300 300,318 370,318" keyPoints="0;0;1;1" keyTimes="0;0.114;0.294;1" calcMode="linear" dur="6s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.109;0.114;0.294;0.299;1" dur="6s" repeatCount="indefinite"/></g>
+<line x1="24" y1="380" x2="856" y2="380" stroke="#21262d"/>
+<circle cx="30" cy="400" r="4" fill="#3fb950"/><text x="40" y="404" font-size="10.5" fill="#7d8590">message</text>
+<circle cx="112" cy="400" r="4" fill="#47A248"/><text x="122" y="404" font-size="10.5" fill="#7d8590">write</text>
+<text x="856" y="404" font-size="10.5" fill="#7d8590" text-anchor="end">a user on instance 1 reaches a user on instance 2 through Redis, saved in order</text>
+</svg>

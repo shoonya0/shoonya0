@@ -20,6 +20,28 @@
 
 I am a backend developer and I write mostly Go. I have built chat and payment backends where my main focus was on the parts that fail quietly: a payment that goes through twice when the user hits retry and a socket that drops in the middle of a message. So most of my time goes on idempotency keys / state machines / Redis locks and tests that hold under `-race`.
 
+## 🛰️ How a message moves through ECHO
+
+<p align="center">
+  <img src="art/message-path.svg" width="880" alt="Animated diagram: a message from the ECHO Android app goes into WebSocket hub instance 1, through Redis pub/sub to instance 2 and out to another user, and is saved to MongoDB with a per-chat sequence number">
+</p>
+
+**[ECHO](https://github.com/shoonya0/ECHO)** is my real-time chat backend in Go. Each server runs its own WebSocket hub and Redis pub/sub joins them, so a user on one instance can talk to a user on another. Every message is saved in a MongoDB transaction with a gap-free per-chat `seq` so the order never breaks. JWT on every route with a `jti` blacklist in Redis, and admin / member roles inside each chat.
+
+## 🔁 Tap pay twice, get charged once
+
+<p align="center">
+  <img src="art/idempotency.svg" width="880" alt="Animated sequence diagram: the first Pay request takes a Redis lock, charges the gateway and caches the 2xx response; the retry with the same idempotency key gets the cached response and the gateway is not called again">
+</p>
+
+I was the only backend engineer on a UPI payments app before launch (private repo). I wrote the LLD and the 5-table core PostgreSQL schema and built a Go modular monolith with Asynq workers. The diagram is the retry path: an idempotency key with a Redis lock, a state machine for transaction status and webhook reconciliation that is safe to run twice. Covered by 40 test files.
+
+## 📈 14k sockets on one desktop
+
+<p align="center">
+  <img src="art/load-test.svg" width="880" alt="Terminal output of the ECHO load test: 14,000 concurrent WebSockets held with 0 failed and 0 lost messages, p50 about 12 ms, p95 16 to 50 ms, and go test -race passing with 315 tests">
+</p>
+
 ## ⚙️ How I build backends
 
 | Problem | What I do about it |
@@ -32,58 +54,16 @@ I am a backend developer and I write mostly Go. I have built chat and payment ba
 | Messages must arrive in order | Gap-free per-chat `seq` with MongoDB transactions |
 | More than one server | One WebSocket hub per instance with Redis pub/sub fan-out so every instance sees the same rooms |
 
-## 🚀 Selected work
-
-### [ECHO](https://github.com/shoonya0/ECHO): real-time chat backend
-
-`Go` `Gin` `WebSocket` `Redis` `MongoDB` `JWT` `Docker`
-
-- Load tested on one desktop to **14,000 concurrent WebSocket connections** with zero failed connections and **zero lost messages** (p50 about 12 ms, p95 in the 16–50 ms range).
-- **315 tests**, and `go test -race ./...` runs clean.
-- JWT auth on every route with Redis token revocation, and admin / member roles inside each chat.
-- Deployed on Render. The 14k number is from the local load test, not from the Render instance.
-
-```mermaid
-flowchart LR
-    A["📱 ECHO-app<br/>Kotlin / Compose"] -- "REST + WebSocket" --> LB{{"Gin API"}}
-    LB --> H1["WS hub<br/>instance 1"]
-    LB --> H2["WS hub<br/>instance 2"]
-    H1 <-- "pub/sub fan-out" --> R[("Redis<br/>pub/sub · jti blacklist")]
-    H2 <-- "pub/sub fan-out" --> R
-    H1 --> M[("MongoDB<br/>transactions · per-chat seq")]
-    H2 --> M
-```
-
-### UPI payments backend (private, pre-launch)
-
-`Go` `Gin` `PostgreSQL` `Redis` `Asynq`
-
-I was the only backend engineer on a UPI payments app before launch. I wrote the LLD and the 5-table core PostgreSQL schema, and built a Go modular monolith with Asynq workers. The idempotency, state machine, circuit breaker and token work in the table above comes from here. It is covered by 40 test files. The code is private.
-
-### [Go-Game](https://github.com/shoonya0/Go-Game): 2D platformer in Go
-
-`Go` `Ebitengine` `WebAssembly` `Docker` `GitHub Actions`
-
-8 levels from one codebase that builds for native and WebAssembly, with quadtree collisions and a save system. Shipped v1.0 with **220+ unit tests** and CI (vet, lint, native + WASM builds). [Play it live](https://go-game-dfjz.onrender.com).
-
-## 📱 Android side
-
-### [ECHO-app](https://github.com/shoonya0/ECHO-app): Android client for ECHO
-
-`Kotlin` `Jetpack Compose` `Hilt` `Coroutines / Flow` `Retrofit` `OkHttp`
-
-Twelve screens with one socket per client and cursor paging for chat history. Tokens are kept in an encrypted store. It has 100+ unit tests and instrumented tests. I built it so I could test my own backend from the client side.
-
-<details>
-<summary><b>More things I have built</b></summary>
-<br>
+## 🚀 Projects
 
 | Project | What it is | Stack |
 | :-- | :-- | :-- |
+| **[ECHO](https://github.com/shoonya0/ECHO)** | Real-time chat backend. WebSocket hubs joined by Redis pub/sub. 315 tests | `Go` `Gin` `Redis` `MongoDB` |
+| **[ECHO-app](https://github.com/shoonya0/ECHO-app)** 📱 | The Android client for ECHO. Twelve screens with one socket per client, cursor paging for history and tokens in an encrypted store. 100+ unit tests | `Kotlin` `Compose` `Hilt` `Retrofit` |
+| **[Go-Game](https://github.com/shoonya0/Go-Game)** | 8-level platformer in Go from one codebase to native and WebAssembly. v1.0 with 220+ tests and CI. [Play it](https://go-game-dfjz.onrender.com) | `Go` `Ebitengine` `WASM` `Docker` |
 | **[wisper](https://github.com/shoonya0/wisper)** | Offline speech to text on my own AMD GPU with whisper.cpp and Vulkan. No cloud | `Python` `whisper.cpp` `Vulkan` |
-| Go audio engine (internship) | Removed background noise from live streams with GStreamer and FFT-based speech detection | `Go` `GStreamer` |
 
-</details>
+I build the Android side too, mainly so I can test my own backends from a real client. Both phones in the ECHO diagram above run ECHO-app.
 
 ## 💻 Tech stack
 
@@ -118,11 +98,18 @@ Twelve screens with one socket per client and cursor paging for chat history. To
 
 A shortest path question in a contest and a retry path in a payments service are the same kind of problem.
 
-## 📊 GitHub stats
+## 📊 GitHub activity
 
 <p align="center">
   <img height="165" src="https://github-readme-stats.shion.dev/api?username=shoonya0&theme=github_dark&hide_border=true&show_icons=true&include_all_commits=false&count_private=false" alt="GitHub stats">
   <img height="165" src="https://github-readme-stats.shion.dev/api/top-langs/?username=shoonya0&theme=github_dark&hide_border=true&layout=compact" alt="Top languages">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/snake-dark.svg">
+    <img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/snake.svg" alt="Snake eating my contribution graph" width="880">
+  </picture>
 </p>
 
 ## 📫 Reach me
