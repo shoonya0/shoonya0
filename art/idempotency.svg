@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#121822"/></linearGradient>
+<radialGradient id="glowA" cx="0.15" cy="0.2" r="0.5"><stop offset="0" stop-color="#3fb950" stop-opacity="0.10"/><stop offset="1" stop-color="#3fb950" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB" cx="0.9" cy="0.95" r="0.55"><stop offset="0" stop-color="#00ADD8" stop-opacity="0.09"/><stop offset="1" stop-color="#00ADD8" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e6edf3"/></marker>
+<marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3fb950"/></marker>
+<marker id="ahM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7d8590"/></marker>
+<marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d29922"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="879" height="499" rx="12" fill="url(#bg)" stroke="#21262d"/>
+<rect x="0.5" y="0.5" width="879" height="499" rx="12" fill="url(#glowA)"/>
+<rect x="0.5" y="0.5" width="879" height="499" rx="12" fill="url(#glowB)"/>
+<path d="M0.5 12.5 A12 12 0 0 1 12.5 0.5 L867.5 0.5 A12 12 0 0 1 879.5 12.5 L879.5 38 L0.5 38 Z" fill="#161b22"/>
+<circle cx="22" cy="19" r="4.6" fill="#ff5f57"/><circle cx="39" cy="19" r="4.6" fill="#febc2e"/><circle cx="56" cy="19" r="4.6" fill="#28c840"/>
+<text x="856" y="23" font-size="10.5" fill="#7d8590" text-anchor="end">UPI payments backend (pre-launch) · idempotency</text>
+<line x1="0.5" y1="38" x2="879.5" y2="38" stroke="#21262d"/>
+<text x="24" y="62" font-size="12" fill="#3fb950">~/payments $ <tspan fill="#e6edf3">tap pay twice</tspan></text>
+<text x="856" y="62" font-size="10.5" fill="#7d8590" text-anchor="end">go · gin · postgresql · redis · private repo</text>
+<line x1="120" y1="120" x2="120" y2="470" stroke="#30363d" stroke-dasharray="3 5"/>
+<rect x="45" y="76" width="150" height="44" rx="9" fill="#161b22" stroke="#a371f7" stroke-opacity="0.85"/>
+<text x="120" y="95" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Client</text>
+<text x="120" y="111" font-size="9" fill="#7d8590" text-anchor="middle">user taps Pay</text>
+<line x1="340" y1="120" x2="340" y2="470" stroke="#30363d" stroke-dasharray="3 5"/>
+<rect x="265" y="76" width="150" height="44" rx="9" fill="#161b22" stroke="#00ADD8" stroke-opacity="0.85"/>
+<text x="340" y="95" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Go API</text>
+<text x="340" y="111" font-size="9" fill="#7d8590" text-anchor="middle">idempotency middleware</text>
+<line x1="560" y1="120" x2="560" y2="470" stroke="#30363d" stroke-dasharray="3 5"/>
+<rect x="485" y="76" width="150" height="44" rx="9" fill="#161b22" stroke="#ff7b72" stroke-opacity="0.85"/>
+<text x="560" y="95" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Redis</text>
+<text x="560" y="111" font-size="9" fill="#7d8590" text-anchor="middle">SETNX lock · 60 s TTL</text>
+<line x1="780" y1="120" x2="780" y2="470" stroke="#30363d" stroke-dasharray="3 5"/>
+<rect x="705" y="76" width="150" height="44" rx="9" fill="#161b22" stroke="#d29922" stroke-opacity="0.85"/>
+<text x="780" y="95" font-size="12.5" font-weight="700" fill="#e6edf3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Gateway</text>
+<text x="780" y="111" font-size="9" fill="#7d8590" text-anchor="middle">HMAC signed · breaker</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.020;0.045;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="126" y1="148" x2="334" y2="148" stroke="#e6edf3" stroke-width="1.4" marker-end="url(#ah)"/><text x="230.0" y="142" font-size="10.5" fill="#e6edf3" text-anchor="middle">POST /pay · key 7f3a</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.080;0.105;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="346" y1="176" x2="554" y2="176" stroke="#e6edf3" stroke-width="1.4" marker-end="url(#ah)"/><text x="450.0" y="170" font-size="10.5" fill="#e6edf3" text-anchor="middle">SETNX idem:7f3a</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.130;0.155;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="554" y1="202" x2="346" y2="202" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahM)"/><text x="450.0" y="196" font-size="10.5" fill="#7d8590" text-anchor="middle">OK · lock taken</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.180;0.205;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="346" y1="230" x2="774" y2="230" stroke="#e6edf3" stroke-width="1.4" marker-end="url(#ah)"/><text x="560.0" y="224" font-size="10.5" fill="#e6edf3" text-anchor="middle">charge</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.240;0.265;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="774" y1="256" x2="346" y2="256" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahM)"/><text x="560.0" y="250" font-size="10.5" fill="#7d8590" text-anchor="middle">200 · success</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.290;0.315;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="346" y1="284" x2="554" y2="284" stroke="#e6edf3" stroke-width="1.4" marker-end="url(#ah)"/><text x="450.0" y="278" font-size="10.5" fill="#e6edf3" text-anchor="middle">cache the 2xx</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.340;0.365;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="334" y1="310" x2="126" y2="310" stroke="#3fb950" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahG)"/><text x="230.0" y="304" font-size="10.5" fill="#3fb950" text-anchor="middle">200 · paid</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.470;0.495;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="126" y1="370" x2="334" y2="370" stroke="#d29922" stroke-width="1.4" marker-end="url(#ahA)"/><text x="230.0" y="364" font-size="10.5" fill="#d29922" text-anchor="middle">POST /pay · key 7f3a</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.530;0.555;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="346" y1="398" x2="554" y2="398" stroke="#e6edf3" stroke-width="1.4" marker-end="url(#ah)"/><text x="450.0" y="392" font-size="10.5" fill="#e6edf3" text-anchor="middle">seen 7f3a?</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.580;0.605;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="554" y1="424" x2="346" y2="424" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahM)"/><text x="450.0" y="418" font-size="10.5" fill="#7d8590" text-anchor="middle">yes · cached 200</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.640;0.665;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="334" y1="450" x2="126" y2="450" stroke="#3fb950" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahG)"/><text x="230.0" y="444" font-size="10.5" fill="#3fb950" text-anchor="middle">200 · same response</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.410;0.435;0.950;1" dur="13s" repeatCount="indefinite"/><line x1="24" y1="338" x2="856" y2="338" stroke="#d29922" stroke-opacity="0.5" stroke-dasharray="2 6"/><rect x="300" y="327" width="280" height="22" rx="11" fill="#0d1117" stroke="#d29922" stroke-opacity="0.7"/><text x="440" y="342" font-size="10.5" fill="#d29922" text-anchor="middle">network drops · user taps Pay again</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.710;0.735;0.950;1" dur="13s" repeatCount="indefinite"/><rect x="700" y="384" width="160" height="58" rx="10" fill="#0f2a1a" stroke="#3fb950"/><text x="780" y="408" font-size="13.5" font-weight="700" fill="#3fb950" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">✓ charged once</text><text x="780" y="426" font-size="9.5" fill="#7d8590" text-anchor="middle">gateway not called again</text></g>
+</svg>
