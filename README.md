@@ -22,15 +22,17 @@ I am a backend developer and I write mostly Go. I have built chat and payment ba
 
 ## ✨ Brightest stars
 
+<!-- pinned-cards:start -->
 <p align="center">
-  <a href="https://github.com/shoonya0/ECHO"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-light.svg" width="49%" alt="ECHO: Real-time chat backend in Go"></picture></a>
-  <a href="https://github.com/shoonya0/ECHO-app"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-app-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-app-light.svg" width="49%" alt="ECHO-app: Android client for ECHO in Kotlin and Jetpack Compose"></picture></a>
+  <a href="https://github.com/shoonya0/ECHO-chat"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-chat-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-chat-light.svg" width="49%" alt="ECHO-chat: Real-time chat backend in Go. WebSocket hub, Redis pub/sub fan-out, MongoDB, JWT and role based access. Load tested locally to 14k connections."></picture></a>
+  <a href="https://github.com/shoonya0/ECHO-app"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-app-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-echo-app-light.svg" width="49%" alt="ECHO-app: Android client for ECHO. Kotlin, Jetpack Compose, Hilt. One WebSocket per client and cursor paging for history."></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/shoonya0/Go-Game"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-go-game-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-go-game-light.svg" width="49%" alt="Go-Game: 2D platformer in Go for native and WebAssembly"></picture></a>
-  <a href="https://github.com/shoonya0/wisper"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-wisper-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-wisper-light.svg" width="49%" alt="wisper: Offline speech to text with whisper.cpp and Vulkan"></picture></a>
+  <a href="https://github.com/shoonya0/Glitchwalker"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-glitchwalker-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-glitchwalker-light.svg" width="49%" alt="Glitchwalker: 2D platformer in Go (Ebitengine) — native + WebAssembly, 220+ tests, CI"></picture></a>
+  <a href="https://github.com/shoonya0/wisper"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-wisper-dark.svg"><img src="https://raw.githubusercontent.com/shoonya0/shoonya0/output/repo-wisper-light.svg" width="49%" alt="wisper: Offline speech to text on my own GPU. Python with whisper.cpp and Vulkan, no cloud."></picture></a>
 </p>
+<!-- pinned-cards:end -->
 
 ## 💻 Tech stack
 
