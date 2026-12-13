@@ -3,6 +3,8 @@
   dist/profile-<theme>.svg      the terminal card from assets/ on top, then a rotating
                                 galaxy of the pinned repos and a 3D contribution city
   dist/repo-<name>-<theme>.svg  one glass card per pinned repo, linked from the README
+  README.md                     the block between the pinned-cards markers is rewritten
+                                to match the current pins
 
 Usage: GITHUB_TOKEN=... python scripts/profile_card.py <login> [out_dir]
 assets/ is only read, never written.
@@ -348,6 +350,38 @@ def build_repo_card(repo, theme):
 '''
 
 
+START, END = "<!-- pinned-cards:start -->", "<!-- pinned-cards:end -->"
+
+
+def readme_cards(pinned):
+    """Markdown for the pinned repo cards, two per row, each linked to its repo."""
+    raw = f"https://raw.githubusercontent.com/{LOGIN}/{LOGIN}/output"
+    cards = []
+    for r in pinned:
+        slug = r["name"].lower()
+        alt = escape(f'{r["name"]}: {r["description"] or "repository"}', quote=True)
+        cards.append(f'<a href="{r["url"]}"><picture><source media="(prefers-color-scheme: dark)" srcset="{raw}/repo-{slug}-dark.svg">'
+                     f'<img src="{raw}/repo-{slug}-light.svg" width="49%" alt="{alt}"></picture></a>')
+    rows = ["<p align=\"center\">\n  " + "\n  ".join(cards[i:i + 2]) + "\n</p>" for i in range(0, len(cards), 2)]
+    return "\n\n".join(rows)
+
+
+def sync_readme(pinned):
+    """Rewrite the README block between the markers so it always matches the current pins."""
+    path = ROOT / "README.md"
+    text = path.read_text(encoding="utf-8")
+    if START not in text or END not in text:
+        return False
+    head, rest = text.split(START, 1)
+    _, tail = rest.split(END, 1)
+    new = f"{head}{START}\n{readme_cards(pinned)}\n{END}{tail}"
+    if new != text:
+        path.write_text(new, encoding="utf-8", newline="\n")
+        print("README pinned cards updated")
+        return True
+    return False
+
+
 def main():
     user = fetch()
     pinned = [n for n in user["pinnedItems"]["nodes"] if n]
@@ -359,6 +393,7 @@ def main():
         for name, svg in files.items():
             (OUT / name).write_text(svg, encoding="utf-8")
             print("wrote", OUT / name)
+    sync_readme(pinned)
 
 
 if __name__ == "__main__":
