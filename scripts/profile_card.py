@@ -168,10 +168,12 @@ def galaxy(pinned, t, y0):
 
 # ------------------------------------------------------------------ city
 def city(days, total, t, y0):
-    """Isometric city: weeks run down to the right, days up to the right (the 3.1 angle).
+    """Isometric city laid out like GitHub's graph turned on its side: weeks run up to the
+    right, so the newest week is at the top, and inside a week Sunday is at the back and
+    Saturday at the front.
     Every day is a tile, so empty days still show as a grid. Buildings rise in slowly,
     then their heights move in a wave that travels across the weeks."""
-    H = 350
+    H = 390
     active = sum(1 for d in days if d["count"] > 0)
     busiest = max((d["count"] for d in days), default=0)
     out = [glass(12, y0, W - 24, H, t, "CONTRIBUTION CITY", "every tile is a day · taller means more commits")]
@@ -182,7 +184,7 @@ def city(days, total, t, y0):
     out.append(f'<text x="32" y="{y0+170}" font-size="11.5" fill="{t["text"]}">busiest day <tspan fill="{t["accent"]}" font-weight="700">{busiest}</tspan></text>')
 
     a, b, hmax, slab = 8.4, 4.2, 50, 2.2
-    ox, oy = 320, y0 + 98
+    ox, oy = 320, y0 + 125  # oy is the top of the newest week; tall buildings rise above it
     lv = t["levels"]
     WAVE, AMP = 4.0, 0.38  # seconds per wave, height swing
 
@@ -198,10 +200,11 @@ def city(days, total, t, y0):
     weeks = {}
     for d in days:
         weeks.setdefault(d["w"], []).append(d)
-    for w in sorted(weeks):
+    last = max(weeks, default=0)
+    for w in sorted(weeks, reverse=True):  # newest week is furthest back, so it is drawn first
         cells = []
-        for d in sorted(weeks[w], key=lambda d: -d["d"]):  # back to front inside a week
-            X, Y = ox + (w + d["d"]) * a, oy + (w - d["d"]) * b
+        for d in sorted(weeks[w], key=lambda d: d["d"]):  # Sunday (back) to Saturday (front)
+            X, Y = ox + (w + d["d"]) * a, oy + (last - w + d["d"]) * b
             if d["count"] == 0:
                 fl, fr, tp = faces(X, Y, slab)
                 g = t["ground"]
