@@ -168,8 +168,9 @@ def galaxy(pinned, t, y0):
 
 # ------------------------------------------------------------------ city
 def city(days, total, t, y0):
-    """Isometric city: weeks run down to the right, days up to the right (the 3.1 angle).
-    The newest week is at the top left and the oldest at the bottom right.
+    """Isometric city: weeks run down to the right (the 3.1 angle), the newest at the bottom
+    right. Inside a week the days run like a column of GitHub's graph: Sunday at the top,
+    Saturday at the bottom.
     Every day is a tile, so empty days still show as a grid. Buildings rise in slowly,
     then their heights move in a wave that travels across the weeks."""
     H = 350
@@ -199,12 +200,11 @@ def city(days, total, t, y0):
     weeks = {}
     for d in days:
         weeks.setdefault(d["w"], []).append(d)
-    last = max(weeks, default=0)
-    for wk in sorted(weeks, reverse=True):  # newest week first: it sits at the back
-        w = last - wk  # position along the strip, 0 = top left
+    for w in sorted(weeks):
         cells = []
-        for d in sorted(weeks[wk], key=lambda d: -d["d"]):  # back to front inside a week
-            X, Y = ox + (w + d["d"]) * a, oy + (w - d["d"]) * b
+        for d in sorted(weeks[w], key=lambda d: d["d"]):  # Sunday (back) to Saturday (front)
+            r = 6 - d["d"]  # Sunday at the top of the week's row, Saturday at the bottom
+            X, Y = ox + (w + r) * a, oy + (w - r) * b
             if d["count"] == 0:
                 fl, fr, tp = faces(X, Y, slab)
                 g = t["ground"]
